@@ -14,7 +14,7 @@ def download_hg_file(filename, directory):
         repo_id=REPO_ID,
         filename=f"{directory}/{filename}",
         repo_type="dataset",
-        token=HF_TOKEN
+        token=HF_TOKEN or False
     )
 
 
@@ -52,7 +52,7 @@ def load_hg(filename, directory):
 
 def load_hg_image(
     image_id,
-    directory="segmented_images"
+    directory="segmented_images" # or original_images
 ):
 
     return load_hg(

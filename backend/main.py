@@ -147,25 +147,30 @@ async def search_images(
         "results": results
     }
 
-
 @app.get("/images/{image_id}")
 def get_image(
     image_id: int,
-    request: Request
+    request: Request,
+    image_type: Literal["original", "segmented"] = "original"
 ):
 
     engine = request.app.state.engine
 
     if image_id not in engine.valid_id_set:
-
         raise HTTPException(
             status_code=404,
             detail="Image not found"
         )
 
+    directory = (
+        "original_images"
+        if image_type == "original"
+        else "segmented_images"
+    )
+
     path = download_hg_file(
         f"{image_id}.jpg",
-        "segmented_images"
+        directory
     )
 
     return FileResponse(
@@ -185,7 +190,6 @@ app.mount(
 
 @app.get("/")
 def homepage():
-
     return FileResponse(
         FRONTEND_DIR / "index.html"
     )
