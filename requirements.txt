@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+torch
+transformers
+huggingface_hub
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+Pillow
+joblib
