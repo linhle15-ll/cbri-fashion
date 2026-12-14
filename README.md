@@ -10,6 +10,9 @@ Traditional keyword-based fashion search depends on product descriptions and cat
 
 The project uses the [Fashion Product Images Dataset](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-dataset), focusing on a sample of approximately 1,000 apparel images. The actual indexed count depends on successful segmentation and feature extraction.
 
+For model experimenting purpose for everyone, I made my dataset on Hugging Face public. Please give it a ❤️ if you think it's useful ^^ [Hugging Face Fashion CBIR Processed Data]https://huggingface.co/datasets/linhle1502/fashion-cbir-features/settings
+
+
 - **Semantic segmentation:** SegFormer (`mattmdjaga/segformer_b0_clothes`) removes background and selected human body parts.
 - **HSV color histogram:** 512 dimensions describing foreground color distribution.
 - **Histogram of Oriented Gradients (HOG):** 8,100 dimensions describing edges and shape.
